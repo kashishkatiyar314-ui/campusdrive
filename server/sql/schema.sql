@@ -118,3 +118,10 @@ alter table file_versions enable row level security;
 alter table activity enable row level security;
 alter table usage_snapshots enable row level security;
 alter table shares enable row level security;
+
+-- ---------- grants for the backend key ----------
+-- The backend connects as service_role (the secret key). RLS still blocks
+-- anon and authenticated keys, because those have no policies.
+grant usage on schema public to service_role;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
