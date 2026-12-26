@@ -232,7 +232,7 @@ Typical quota rejection (HTTP 413):
 | Live demo (frontend) | <https://campusdrive-api-b9k3.onrender.com/> |
 | Backend `/health` | <https://campusdrive-api-b9k3.onrender.com/health> |
 | GitHub repository | <https://github.com/kashishkatiyar314-ui/campusdrive> |
-| Demo video (2 to 3 minutes) | `<UNLISTED YOUTUBE OR DRIVE LINK WITH VIEW ACCESS>` |
+| Demo video (2 to 3 minutes) | <https://youtu.be/bZJk7ZvFvHg> |
 | Architecture diagram | `docs/architecture.svg` (upload as PNG or PDF in the form) |
 | Cloud services used | Frontend: Vercel (PaaS). Backend: Render (PaaS). Database: Supabase Postgres (PaaS). Storage: Supabase Storage (PaaS). Code: GitHub Free. |
 | Test login for evaluators | Owner: `demo@campusdrive.test` / `CampusDrive#2026` (tenant "Coding Club"). The invite code for the member role is shown in the app under Members. |
