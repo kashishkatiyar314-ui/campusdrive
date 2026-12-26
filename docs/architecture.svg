@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840" font-family="Segoe UI, system-ui, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4f46e5"/>
+    </marker>
+    <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="1200" height="840" fill="#f4f6fb"/>
+
+  <!-- title -->
+  <text x="600" y="42" text-anchor="middle" font-size="27" font-weight="800" fill="#16213a">CampusDrive — Architecture (Problem 3: multi-tenant SaaS file vault)</text>
+  <text x="600" y="68" text-anchor="middle" font-size="14" fill="#64708a">React on Vercel · Node.js + Express on Render · Supabase Postgres · Supabase Storage (private bucket)</text>
+
+  <!-- browser / frontend -->
+  <rect x="360" y="100" width="480" height="132" rx="16" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="600" y="130" text-anchor="middle" font-size="17" font-weight="700" fill="#3730a3">Browser — React SPA on Vercel (PaaS, static UI + CDN)</text>
+  <text x="600" y="156" text-anchor="middle" font-size="13" fill="#33405c">Signup · Invite join · Upload · Quota meter · Versions · Chart · Preview</text>
+  <text x="600" y="178" text-anchor="middle" font-size="13" fill="#33405c">Calls the API over HTTPS with “Authorization: Bearer &lt;JWT&gt;”</text>
+  <text x="600" y="200" text-anchor="middle" font-size="13" fill="#33405c">Share link visitor opens /s/{token} without a login</text>
+  <text x="600" y="220" text-anchor="middle" font-size="12" fill="#64708a">No file bytes are kept in the browser; previews use a temporary blob URL</text>
+
+  <!-- arrow browser -> backend -->
+  <line x1="600" y1="232" x2="600" y2="306" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="612" y="262" font-size="12.5" font-weight="600" fill="#3730a3">HTTPS · REST/JSON · multipart uploads · JWT</text>
+  <text x="612" y="280" font-size="12" fill="#64708a">Every request is self-contained (stateless)</text>
+
+  <!-- backend -->
+  <rect x="270" y="312" width="660" height="216" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="342" text-anchor="middle" font-size="17" font-weight="700" fill="#065f46">Backend API — Node.js + Express on Render (PaaS, stateless service)</text>
+
+  <rect x="292" y="358" width="200" height="36" rx="9" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="392" y="381" text-anchor="middle" font-size="12.5" font-weight="600" fill="#065f46">Auth · bcrypt · JWT</text>
+
+  <rect x="506" y="358" width="404" height="36" rx="9" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="708" y="381" text-anchor="middle" font-size="12.5" font-weight="600" fill="#065f46">Vault service · quota · 3 versions · dedup · share links</text>
+
+  <rect x="292" y="404" width="200" height="36" rx="9" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="392" y="427" text-anchor="middle" font-size="12.5" font-weight="600" fill="#065f46">Tenant isolation check</text>
+
+  <rect x="506" y="404" width="404" height="36" rx="9" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="708" y="427" text-anchor="middle" font-size="12.5" font-weight="600" fill="#065f46">Multer memory buffer → object storage (never disk)</text>
+
+  <rect x="292" y="450" width="618" height="36" rx="9" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="601" y="473" text-anchor="middle" font-size="12.5" font-weight="600" fill="#065f46">GET /health → { roll_no, problem: 3, commit } · keys in env vars only</text>
+
+  <text x="600" y="512" text-anchor="middle" font-size="12" fill="#047857">A restart loses nothing: sessions are signed JWTs, all data lives in Postgres and object storage</text>
+
+  <!-- arrows backend -> db and storage -->
+  <line x1="430" y1="528" x2="330" y2="640" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="200" y="588" font-size="12.5" font-weight="600" fill="#3730a3">SQL over HTTPS · service_role key</text>
+  <text x="200" y="604" font-size="12" fill="#64708a">tenant_id filter on every query</text>
+
+  <line x1="770" y1="528" x2="870" y2="640" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="806" y="588" font-size="12.5" font-weight="600" fill="#3730a3">put / get / remove object</text>
+  <text x="806" y="604" font-size="12" fill="#64708a">bytes streamed only after checks</text>
+
+  <!-- postgres -->
+  <rect x="80" y="646" width="500" height="136" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="330" y="676" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1e40af">Supabase Postgres (PaaS managed database)</text>
+  <text x="330" y="702" text-anchor="middle" font-size="13" fill="#33405c">users · tenants (invite code) · memberships (owner / member)</text>
+  <text x="330" y="724" text-anchor="middle" font-size="13" fill="#33405c">files · file_versions · blobs (SHA-256) · shares (expires_at)</text>
+  <text x="330" y="746" text-anchor="middle" font-size="13" fill="#33405c">activity log · usage_snapshots</text>
+  <text x="330" y="768" text-anchor="middle" font-size="12" fill="#64708a">RLS on, no policies: browser keys read nothing</text>
+
+  <!-- storage -->
+  <rect x="620" y="646" width="500" height="136" rx="16" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+  <text x="870" y="676" text-anchor="middle" font-size="16.5" font-weight="700" fill="#92400e">Supabase Storage — private bucket (PaaS object storage)</text>
+  <text x="870" y="702" text-anchor="middle" font-size="13" fill="#33405c">objects: blobs/&lt;sha256&gt; · one copy per unique content</text>
+  <text x="870" y="724" text-anchor="middle" font-size="13" fill="#33405c">dedup: same hash = same object, counted once per tenant</text>
+  <text x="870" y="746" text-anchor="middle" font-size="13" fill="#33405c">no public URL; share links expire after 10 minutes (HTTP 410)</text>
+  <text x="870" y="768" text-anchor="middle" font-size="12" fill="#64708a">unreferenced objects are deleted with their last version</text>
+
+  <!-- footer config -->
+  <rect x="180" y="800" width="840" height="30" rx="10" fill="url(#brandGrad)"/>
+  <text x="600" y="820" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">One config file: server/src/config.js — quota 15 MB · share link 10 min · versions kept 3 · allowed PDF, PNG, JPG, DOCX</text>
+</svg>

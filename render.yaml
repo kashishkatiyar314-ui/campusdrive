@@ -1,0 +1,26 @@
+# Render Blueprint for the CampusDrive API (free plan, no card).
+# In Render: New -> Blueprint -> pick your GitHub repository.
+services:
+  - type: web
+    name: campusdrive-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: ROLL_NO
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: campusdrive
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
