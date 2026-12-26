@@ -11,7 +11,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: ROLL_NO
-        sync: false
+        value: "2500320100619"
       - key: JWT_SECRET
         generateValue: true
       - key: SUPABASE_URL

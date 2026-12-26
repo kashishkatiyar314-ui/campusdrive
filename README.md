@@ -9,9 +9,9 @@ Multi-tenant SaaS file vault for ABES clubs and departments. Each club or depart
 | Field | Value |
 | --- | --- |
 | Project name | **CampusDrive** |
-| Student name | `<YOUR FULL NAME>` |
-| University roll number | `<YOUR ROLL NUMBER>` |
-| Section | `<CSE 1 / CSE 2 / CSE 3 / CSE AIML / CSE DS>` |
+| Student name | **Kashish Katiyar** |
+| University roll number | **2500320100619** |
+| Section | **CSE 2** |
 | Problem chosen | **3 — CampusDrive** |
 | Summary (15 words or fewer) | Multi-tenant cloud file vault for ABES clubs: quotas, versions and expiring share links. |
 
@@ -231,7 +231,7 @@ Typical quota rejection (HTTP 413):
 | --- | --- |
 | Live demo (frontend) | `<VERCEL URL>` |
 | Backend `/health` | `<RENDER URL>/health` |
-| GitHub repository | `<https://github.com/YOUR-USERNAME/campusdrive>` |
+| GitHub repository | <https://github.com/kashishkatiyar314-ui/campusdrive> |
 | Demo video (2 to 3 minutes) | `<UNLISTED YOUTUBE OR DRIVE LINK WITH VIEW ACCESS>` |
 | Architecture diagram | `docs/architecture.svg` (upload as PNG or PDF in the form) |
 | Cloud services used | Frontend: Vercel (PaaS). Backend: Render (PaaS). Database: Supabase Postgres (PaaS). Storage: Supabase Storage (PaaS). Code: GitHub Free. |
@@ -241,4 +241,4 @@ Typical quota rejection (HTTP 413):
 
 I declare that this work is my own individual work, done inside the 48 hours, and I can explain every part of the code.
 
-**AI tools used and what for:** `<LIST THE AI TOOLS YOU USED, e.g.> Freebuff AI coding assistant — helped write and review the initial code for the backend, frontend, SQL schema and README. I read, ran, tested and understand the whole project. `<ADD OR REMOVE TOOLS TO MATCH WHAT YOU ACTUALLY USED.>`
+**AI tools used and what for:** Freebuff AI coding assistant — helped write and review the initial code for the backend, frontend, SQL schema and README. I read, ran, tested and understand the whole project.
