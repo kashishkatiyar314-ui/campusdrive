@@ -2,6 +2,8 @@
 // storage driver and the config. index.js picks the Supabase drivers in
 // production and the in-memory demo drivers for local use.
 
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import multer from 'multer';
@@ -49,7 +51,18 @@ export function createApp({ repo, storage, config = defaultConfig, storageMode =
   app.use('/api/tenants', createTenantRoutes({ repo, vault, auth }));
   app.use('/s', createShareRoutes({ vault }));
 
+  // The built React app (web/dist copied to server/public) is served from here,
+  // so the whole project runs on one URL when no separate static host is used.
+  const publicDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
+  app.use(express.static(publicDir));
+
   app.use((req, res) => {
+    if (req.method === 'GET' && !req.path.startsWith('/api') && !req.path.startsWith('/s/')) {
+      res.sendFile(path.join(publicDir, 'index.html'), (err) => {
+        if (err) res.status(404).json({ error: `No route for ${req.method} ${req.path}.`, code: 'NOT_FOUND' });
+      });
+      return;
+    }
     res.status(404).json({ error: `No route for ${req.method} ${req.path}.`, code: 'NOT_FOUND' });
   });
 
