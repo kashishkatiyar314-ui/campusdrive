@@ -2,8 +2,6 @@
 
 Multi-tenant SaaS file vault for ABES clubs and departments. Each club or department (tenant) gets its own private space, a storage quota, file versions and share links that expire. Files are stored in cloud object storage, never on the app server's disk.
 
-> **Before you submit:** add the demo video link in section 7. Everything else is filled.
-
 ## 1. Project overview
 
 | Field | Value |
@@ -38,7 +36,7 @@ Each value can also be overridden with an environment variable (`QUOTA_BYTES`, `
 
 ## 3. Technical architecture
 
-Architecture diagram: [`docs/architecture.svg`](docs/architecture.svg) (open it in a browser and export as PNG or PDF for the submission form).
+Architecture diagram: [`docs/architecture.svg`](docs/architecture.svg) (also exported as [`docs/architecture.png`](docs/architecture.png) and [`docs/architecture.pdf`](docs/architecture.pdf) for the submission form).
 
 ![CampusDrive architecture](docs/architecture.svg)
 
