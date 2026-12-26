@@ -2,7 +2,7 @@
 
 Multi-tenant SaaS file vault for ABES clubs and departments. Each club or department (tenant) gets its own private space, a storage quota, file versions and share links that expire. Files are stored in cloud object storage, never on the app server's disk.
 
-> **Before you submit:** replace every `<PLACEHOLDER>` in this README with your own details and links.
+> **Before you submit:** add the demo video link in section 7. Everything else is filled.
 
 ## 1. Project overview
 
@@ -225,17 +225,19 @@ Typical quota rejection (HTTP 413):
 }
 ```
 
+> **Deployed layout:** the Render service also serves the built React app at `/` (`web/dist` is copied to `server/public`). The same UI can run on Vercel from `web/` with `VITE_API_URL=https://campusdrive-api-b9k3.onrender.com`; `CORS_ORIGINS=*` on the API allows that origin.
+
 ## 7. Important links
 
 | Item | Link |
 | --- | --- |
-| Live demo (frontend) | `<VERCEL URL>` |
-| Backend `/health` | `<RENDER URL>/health` |
+| Live demo (frontend) | <https://campusdrive-api-b9k3.onrender.com/> |
+| Backend `/health` | <https://campusdrive-api-b9k3.onrender.com/health> |
 | GitHub repository | <https://github.com/kashishkatiyar314-ui/campusdrive> |
 | Demo video (2 to 3 minutes) | `<UNLISTED YOUTUBE OR DRIVE LINK WITH VIEW ACCESS>` |
 | Architecture diagram | `docs/architecture.svg` (upload as PNG or PDF in the form) |
 | Cloud services used | Frontend: Vercel (PaaS). Backend: Render (PaaS). Database: Supabase Postgres (PaaS). Storage: Supabase Storage (PaaS). Code: GitHub Free. |
-| Test login for evaluators | Owner: `aarav@abes.ac.in` / `secret123` (tenant "Coding Club") — `<CHANGE OR REMOVE BEFORE SUBMISSION>` |
+| Test login for evaluators | Owner: `demo@campusdrive.test` / `CampusDrive#2026` (tenant "Coding Club"). The invite code for the member role is shown in the app under Members. |
 
 ## 8. Declaration
 
